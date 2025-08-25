@@ -1,0 +1,16 @@
+{
+    "string": "Hallo Welt",
+    "integer": 5,
+    "double": 3.14,
+    "array": ["Array", "aus", "allen", "Datentypen möglich"],
+    "boolean": true,
+    "nilValue": null,
+    "object": {
+        "attribute": "value"
+        "attribute2": 10
+        "attribute3": [1, 2, 3]
+        "nestedObject": {
+            "nestedProperty": 4
+        }
+    }
+}
