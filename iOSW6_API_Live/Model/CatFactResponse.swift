@@ -6,13 +6,14 @@
 //
 
 import Foundation
-
+// Wie Tag 1, JSON Datei CatFact liefert das Datenmodell
 struct CatFactResponse: Codable {
     let currentPage: Int
     let facts: [CatFact]
     //let id: Int
     
     enum CodingKeys: String, CodingKey {
+        // Die Benennung dieser API ist im Snake Case, Wörter werden mit "_" getrennt. Wir wollen aber in Swift CamelCase nutzen, daher hier die CodingKeys
         case currentPage = "current_page"
         case facts = "data"
     }

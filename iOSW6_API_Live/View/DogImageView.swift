@@ -10,6 +10,8 @@ import SwiftUI
 struct DogImageView: View {
     @State private var imageString = ""
     var body: some View {
+        // Tag 2: Async Image kann Bilder aus dem Internet laden.
+        // Da dass etwas dauern kann, ist es üblich, einen Platzhalter anzuzeigen
         AsyncImage(url: URL(string: imageString)) { image in
             image
                 .resizable()

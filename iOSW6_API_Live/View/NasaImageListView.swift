@@ -45,10 +45,13 @@ struct NasaImageListView: View {
         }
           */
     }
-    
+    // Tag 3: API-Calls mit Authentifizierung
     private func fetchImages() async throws -> [NasaImage] {
+        // Hier wird verlangt, den API-Key als Parameter mitzugeben.
+        // Parameter werden mit "?" an den Endpunkt angehängt.
+        // Die Datei API-Key.swift wird durch die Datei .gitignore nicht in Git getrackt, ist somit nur in meiner lokalen Version des Repos zu finden.
         let urlString = "https://api.nasa.gov/planetary/apod?api_key=\(ApiKey.nasa.rawValue)&count=5"
-        
+        // Ansonsten alles wie an Tag 2
         guard let url = URL(string: urlString) else {
             throw HTTPError.invalidURL
         }

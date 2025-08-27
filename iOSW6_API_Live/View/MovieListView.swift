@@ -22,7 +22,9 @@ struct MovieListView: View {
             } catch {
                 print(error)
             }
+          
         }
+          
     }
     
     
@@ -32,12 +34,18 @@ struct MovieListView: View {
         guard let url = URL(string: urlString) else {
             throw HTTPError.invalidURL
         }
-        
+        // Tag 3: URL-Request
+        // Wird gefordert, den API-Key über den Header zu schicken, brauchen wir einen URLRequest
+        // Der wird mit unserer URL gebaut.
         var urlRequest = URLRequest(url: url)
+        // Hier müssen wir eine der http-Methoden auswählen
+        // "GET", "POST", "PUT", "DELETE"
         urlRequest.httpMethod = "GET"
+        // Der Header besteht aus einem Dictionary(Schlüssel: String, Wert: String)
+        // Die hier eingetragenen Felder werden von der moviedb API gefordert.
         urlRequest.allHTTPHeaderFields = [
-            "accept" : "application/json",
-            "Authorization" : "Bearer \(ApiKey.moviedb.rawValue)"
+            "accept" : "application/json", // Wir wollen Daten im JSON-Format erhalten
+            "Authorization" : "Bearer \(ApiKey.moviedb.rawValue)" // Unser API-Token
         ]
         
         let (data,_) = try await URLSession.shared.data(for: urlRequest)
