@@ -47,7 +47,7 @@ struct NasaImageListView: View {
     }
     
     private func fetchImages() async throws -> [NasaImage] {
-        let urlString = "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&count=5"
+        let urlString = "https://api.nasa.gov/planetary/apod?api_key=\(ApiKey.nasa.rawValue)&count=5"
         
         guard let url = URL(string: urlString) else {
             throw HTTPError.invalidURL
