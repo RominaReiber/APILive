@@ -11,7 +11,7 @@ import SwiftUI
 struct iOSW6_API_LiveApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AuthView()
         }
     }
 }

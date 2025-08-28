@@ -11,6 +11,9 @@ struct MovieListView: View {
     
     @State private var movies: [Movie] = []
     
+    //Tag 4: Klassischer Compile Time Error:
+    //private var number: Int = "Zahl"
+    
     var body: some View {
         List {
             ForEach(movies) { movie in
